@@ -63,6 +63,23 @@ causes, user decisions, and unfinished work.
   changing CLI alone does not fix Testing token expiry. Retiring an old project
   requires explicit authorization after verifying its replacement.
 
+## Groups, folders, labels, and rules
+
+- A group/category is an organizational choice to agree with the user, not a
+  universal mail-provider resource. Reuse existing destinations where possible;
+  propose a small, understandable set rather than a folder for every sender.
+- **Gmail:** labels group messages; filters apply actions to future incoming
+  mail. A message can have multiple labels and remain in the inbox. Archiving
+  removes the `INBOX` label; adding a grouping label alone does not archive.
+- **Outlook:** mail folders hold messages; server-side inbox rules can move
+  incoming mail to those folders. Categories are separate tags, not folders.
+- A destination alone does not automate delivery. Rules/filters alone do not
+  necessarily file existing messages. Explain and authorize these separately.
+- Keep exact account-specific groups, destination IDs, approved matches,
+  exceptions, and rule order in private records, never in the public skill.
+  Consult those records before proposing a new scheme; do not treat an example
+  taxonomy as approval to create or change anything.
+
 ## Sorting workflow
 
 1. Verify mailbox identity with minimal metadata and inspect existing
@@ -70,6 +87,10 @@ causes, user decisions, and unfinished work.
    the entire mailbox.
 2. Review requested sender/subject metadata and propose destinations, matches,
    exclusions, ordering, and whether mail leaves the inbox.
+   Present a short preview: group → folder/label → matching senders/subjects →
+   exceptions → inbox/unread behavior → future-only or existing-message filing.
+   Keep actionable mail in the inbox by default, even when the same sender also
+   sends routine notices. Avoid broad sender/domain rules without exclusions.
 3. Separate future-delivery rules from retroactive filing of existing mail.
    Approval for one is not automatically approval for the other.
 4. Preview the exact changes and obtain authorization. Reuse existing matching

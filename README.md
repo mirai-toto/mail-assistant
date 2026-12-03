@@ -54,6 +54,8 @@ https://raw.githubusercontent.com/mirai-toto/mail-assistant/main/skills/
   loopback navigation, without making the user copy a URL the agent can access.
 - Safety: sender/subject-only review by default, explicit authorization before
   writes, protected actionable mail, and no automatic forwarding or sending.
+- Organization: agree on groups, map them to Gmail labels/filters or Outlook
+  folders/inbox rules, and separate future sorting from filing existing mail.
 - Private continuity: a local profile template for decisions, setup history,
   verified state, pending work, and approved rules.
 
