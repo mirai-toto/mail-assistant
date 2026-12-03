@@ -1,0 +1,9 @@
+# Never keep runtime state or private profiles in this checkout.
+.env
+.env.*
+!.env.example
+*.local.*
+private/
+runtime/
+__pycache__/
+*.pyc
