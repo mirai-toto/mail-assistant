@@ -2,16 +2,19 @@
 
 ## Reuse the existing application
 
-Inspect the private profile and relevant Ortie/Himalaya settings first. A
+Inspect the private profile and relevant gws/Ortie/Himalaya settings first. A
 Desktop/installed Google OAuth client can already be configured, with its client
 JSON stored privately and tokens in the system keyring. Reuse it rather than
-creating another Cloud project or overwriting unrelated accounts.
+creating another Cloud project or overwriting unrelated accounts. An authorized
+move from External to Personal mode is an exception: those apps cannot be
+converted, so a separate project is needed. Keep the old integration intact
+until the replacement works; deletion requires explicit authorization.
 
 If no setup exists, obtain authorization to create/configure a Google Cloud
-project, enable the Gmail API, configure OAuth consent and the allowed test
-user, and create a Desktop OAuth client. Store downloaded client configuration
-privately. Use supported Desktop loopback redirects and Ortie's documented
-configuration/storage mechanism; inspect installed help before writing config.
+project, enable the Gmail API, choose the audience, and create a Desktop OAuth
+client. External/Testing also requires an allowed test user. Store client
+configuration privately. Use supported Desktop loopback redirects and the chosen
+tool's documented storage mechanism; inspect installed help before writing config.
 Request offline access so a refresh token can be stored. Fresh consent may be
 needed when an earlier grant did not return a usable refresh token.
 
@@ -22,9 +25,20 @@ scopes, Google issues refresh tokens that expire after seven days. An
 `invalid_grant` refresh failure is consistent with this, but does not prove it;
 revocation and other causes exist.
 
-Explain the choices: retain Testing and reconnect when necessary, or investigate
-Production with the user's approval. Production status is not a public store
-listing and does not guarantee tokens can never expire. Verification requirements
+Explain all three choices:
+
+- Retain External/Testing and reconnect when necessary.
+- For creator-only use, create a **Personal-mode** app through Google's
+  [Personal-mode onboarding](https://console.cloud.google.com/auth/overview/personal).
+  Only its creator can authorize it. No verification, Production publishing,
+  website, or seven-day Testing expiry is required. Personal mode is a one-time
+  choice: existing External/Internal apps cannot be converted, and Personal apps
+  cannot later become External/Internal. Tokens may still expire or be revoked
+  for other reasons. Workspace organization restrictions may still apply.
+- Investigate External/Production with the user's approval.
+
+Production status is not a public store listing and does not guarantee tokens
+can never expire. Verification requirements
 depend on use and scopes. Do not promise verification is always required or
 always unnecessary.
 
@@ -37,11 +51,12 @@ blocker instead of treating a temporary reconnect as a durable fix.
 ## Permissions are three separate states
 
 1. Scopes configured on Google's Data Access page.
-2. Scopes requested by the local Ortie account.
+2. Scopes requested by the local CLI/OAuth profile.
 3. Scopes actually granted to the stored token after consent.
 
 Adding scopes in Cloud alone does not update local settings or grant access.
-After an authorized local scope change, complete fresh consent using `oauth.md`.
+After an authorized local scope change, complete fresh consent using `oauth.md`
+or the tool-specific flow in `gws.md`.
 Verify the granted scope names without displaying token values.
 
 | Capability | Scope |
@@ -58,6 +73,8 @@ future incoming mail without a general message-modification grant. Do not add
 send-mail access or a broader full-mail scope for sorting.
 
 ## Native Himalaya commands
+
+For community gws commands and authentication, use [gws.md](gws.md).
 
 Check availability first; not every release exposes the same backend commands:
 
@@ -103,6 +120,7 @@ the criteria and actions. Creating filters does not retroactively organize
 existing mail. Any batch modification is a separate permission/approval decision.
 
 References:
+[App audience and Personal mode](https://support.google.com/cloud/answer/15549945?hl=en),
 [Refresh-token expiry](https://developers.google.com/identity/protocols/oauth2#expiration),
 [Create filters](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings.filters/create),
 [Create labels](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels/create),

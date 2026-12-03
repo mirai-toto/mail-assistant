@@ -2,12 +2,13 @@
   "skills": [
     {
       "name": "mail-assistant",
-      "version": "1",
+      "version": "2",
       "files": [
         "SKILL.md",
         "references/oauth.md",
         "references/outlook.md",
         "references/gmail.md",
+        "references/gws.md",
         "references/private-profile.example.md"
       ]
     }

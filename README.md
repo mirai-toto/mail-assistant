@@ -1,7 +1,8 @@
 # Mail Assistant
 
 A reusable agent skill for personal mail setup, OAuth recovery, mailbox review,
-and server-side sorting with [Himalaya](https://github.com/pimalaya/himalaya),
+and server-side sorting with community [gws](https://github.com/googleworkspace/cli),
+[Himalaya](https://github.com/pimalaya/himalaya),
 [Ortie](https://github.com/pimalaya/ortie), Gmail, and Microsoft Graph.
 
 It remembers **how to set up and recover the integration**, not just how to
@@ -46,8 +47,9 @@ https://raw.githubusercontent.com/mirai-toto/mail-assistant/main/skills/
 
 - Outlook: separate Graph authentication without breaking existing IMAP access;
   delegated permissions; folder/rule discovery; safe, repeatable rule creation.
-- Gmail: reuse an existing Desktop OAuth client; distinguish configured scopes
-  from granted scopes; explain Testing expiry; native label/filter commands.
+- Gmail: community gws and Himalaya workflows; Personal-mode OAuth setup without
+  seven-day Testing expiry; granted-scope checks; metadata-only JSON requests;
+  label/filter permissions. Existing working integrations are preserved.
 - Browser MCP: recover localhost OAuth callbacks directly, including failed
   loopback navigation, without making the user copy a URL the agent can access.
 - Safety: sender/subject-only review by default, explicit authorization before

@@ -1,6 +1,6 @@
 ---
 name: mail-assistant
-description: Set up or recover personal mail access with Himalaya and Ortie, review sender/subject metadata, organize mail, and manage Gmail filters or Outlook server-side rules. Use for OAuth reconnects, localhost callback recovery through browser MCP, and questions about previous mail setup.
+description: Set up or recover personal mail access with gws, Himalaya, and Ortie, review sender/subject metadata, organize mail, and manage Gmail filters or Outlook server-side rules. Use for Personal-mode Google OAuth setup, reconnects, localhost callback recovery through browser MCP, and questions about previous mail setup.
 ---
 
 # Mail Assistant
@@ -17,7 +17,8 @@ description: Set up or recover personal mail access with Himalaya and Ortie, rev
 4. Preserve working authentication. Reuse existing provider apps and account
    profiles where possible. Do not rebuild everything after a refresh failure.
 5. Load `references/oauth.md` for authentication, `references/outlook.md` for
-   Outlook rules, or `references/gmail.md` for Gmail filters.
+   Outlook rules, or `references/gmail.md` for Gmail audience/scopes and filters.
+   Load `references/gws.md` for the community gws CLI setup and metadata workflow.
 
 If the profile is absent, offer the template in
 `references/private-profile.example.md`; keep the filled-in file outside this
@@ -57,7 +58,10 @@ causes, user decisions, and unfinished work.
 - Leave passwords, MFA, account challenges, and access approval to the user when
   interaction is required. Do not bypass provider or browser restrictions.
 - Do not change an app from Testing to Production merely because it is personal.
-  Record the user's choice and explain any token-expiry tradeoff.
+  Explain Personal mode as a separate option for creator-only access, requiring
+  a new app/project when the existing app is External. Record the user's choice;
+  changing CLI alone does not fix Testing token expiry. Retiring an old project
+  requires explicit authorization after verifying its replacement.
 
 ## Sorting workflow
 
